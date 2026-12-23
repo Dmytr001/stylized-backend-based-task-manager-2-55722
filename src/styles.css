@@ -2,13 +2,35 @@
   box-sizing: border-box;
 }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #1f2937;
+body {
   background: url("https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=55722");
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  isolation: isolate;
+}
+
+@supports (mask-image: url("")) {
+  body {
+    background-image: none;
+  }
+
+  body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background-color: var(--mat-sys-primary);
+    content: '';
+    opacity: 0.18;
+    pointer-events: none;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='90'%3E%3Ctext x='4' y='52' fill='white' font-family='Arial' font-size='16'%3E55722%3C/text%3E%3C/svg%3E");
+    mask-repeat: repeat;
+    mask-size: 140px 90px;
+  }
+
+  app-root {
+    position: relative;
+    z-index: 1;
+  }
 }
 
 a {

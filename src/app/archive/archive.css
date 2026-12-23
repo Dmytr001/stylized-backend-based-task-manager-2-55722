@@ -15,40 +15,17 @@ h2 {
 }
 
 .task {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 14px;
-  background-color: #ffffff;
-  border: 1px solid #333333;
+  width: 100%;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+  box-shadow: none;
 }
 
-.title {
-  flex: 1;
+.delete-button {
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 50%;
 }
 
-.deadline span {
-  display: inline-block;
-  background-color: #f59e0b;
-  color: #111827;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-}
-
-.actions button {
-  padding: 4px 10px;
-  border: 1px solid #9ca3af;
-  border-radius: 3px;
-  background-color: #f3f4f6;
-  cursor: pointer;
-}
-
-.actions button:hover {
-  background-color: #e5e7eb;
-}

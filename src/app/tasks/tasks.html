@@ -1,35 +1,39 @@
 <div class="container">
   <form class="new-task">
-    <div class="form-group title-group">
-      <label for="title">Title</label>
+    <mat-form-field class="title-field">
+      <mat-label>Title</mat-label>
       <input
+        matInput
         type="text"
         id="title"
         name="title"
         [(ngModel)]="newTask.title"
-        class="form-control"
         [disabled]="isProcessing"
       />
-    </div>
+      <mat-hint>Enter at least 1 character.</mat-hint>
+    </mat-form-field>
 
-    <div class="form-group">
-      <label for="deadline">Deadline</label>
+    <mat-form-field>
+      <mat-label>Deadline</mat-label>
       <input
-        type="date"
+        matInput
         id="deadline"
         name="deadline"
+        [matDatepicker]="picker"
         [(ngModel)]="newTask.deadline"
-        class="form-control"
         [disabled]="isProcessing"
       />
-    </div>
+      <mat-hint>Specifying date is optional.</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
 
     <div class="form-group">
       <button
+        matButton="filled"
         type="button"
-        class="btn btn-primary"
         (click)="addTask()"
-        [disabled]="isProcessing"
+        [disabled]="!canAddTask()"
       >
         {{ isProcessing ? 'Processing...' : 'Add Task' }}
       </button>
@@ -38,26 +42,30 @@
 
   <div class="tasks">
     @for (task of tasks; track task.id) {
-      <div class="task" [class.completed]="task.completed">
-        <div class="title">{{ task.title }}</div>
-        <div class="deadline">
+      <mat-card class="task" [class.completed]="task.completed">
+        <mat-card-header>
           @if (task.deadline) {
-            <span>{{ task.deadline }}</span>
+            <mat-card-subtitle>{{ task.deadline | date: 'yyyy-MM-dd' : 'UTC' }}</mat-card-subtitle>
           }
-        </div>
-        <div class="actions">
-          <input
-            type="checkbox"
+          <mat-card-title>{{ task.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-actions align="end">
+          <mat-checkbox
             [(ngModel)]="task.completed"
             (change)="handleChange(task)"
-          />
-        </div>
-      </div>
+          >Done</mat-checkbox>
+        </mat-card-actions>
+      </mat-card>
     }
   </div>
 
   <div class="archive-actions">
-    <button type="button" class="btn" (click)="archiveCompleted()">
+    <button
+      matButton="filled"
+      type="button"
+      (click)="archiveCompleted()"
+      [disabled]="!canArchiveCompleted()"
+    >
       Archive Completed
     </button>
   </div>

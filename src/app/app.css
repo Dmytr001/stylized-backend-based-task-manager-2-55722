@@ -5,43 +5,42 @@
   min-height: 100vh;
 }
 
-header {
+mat-toolbar.app-toolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background-color: #2e3883;
-  color: #ffffff;
-  padding: 24px 20px;
+  gap: 16px;
+  min-height: 80px;
+  padding: 12px 20px;
+  background-color: var(--mat-sys-tertiary);
+  color: var(--mat-sys-on-tertiary);
 }
 
-header h1 {
+.app-toolbar h1 {
   margin: 0;
   font-size: 1.75rem;
   font-weight: 700;
 }
 
-header nav {
-  display: flex;
-  gap: 16px;
+.app-toolbar .spacer {
+  flex: 1;
 }
 
-header nav a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-header nav a.active {
-  text-decoration: underline;
+.app-toolbar mat-chip-listbox {
+  --mat-chip-elevated-container-color: var(--mat-sys-primary);
+  --mat-chip-label-text-color: var(--mat-sys-on-primary);
 }
 
 .router-outlet {
   flex: 1;
   padding: 20px;
+  color: var(--mat-sys-on-surface);
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 footer {
-  background-color: #008248;
-  color: #ffffff;
+  background-color: var(--mat-sys-tertiary);
+  color: var(--mat-sys-on-tertiary);
   padding: 10px 20px;
   font-size: 0.9rem;
+  transition: background-color 200ms ease, color 200ms ease;
 }

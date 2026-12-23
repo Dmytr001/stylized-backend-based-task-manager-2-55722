@@ -1,3 +1,38 @@
 {
-  "todos": []
+  "todos": [
+    {
+      "title": "test3",
+      "deadline": "2026-12-23",
+      "completed": false,
+      "archived": false,
+      "id": "3CiCtd4zpoI"
+    },
+    {
+      "title": "task4",
+      "deadline": "2026-12-31",
+      "completed": true,
+      "archived": true,
+      "id": "IyzEi-68_3I"
+    },
+    {
+      "title": "test5",
+      "completed": true,
+      "archived": true,
+      "id": "KDkJmNrRT7o"
+    },
+    {
+      "deadline": "2026-12-24",
+      "title": "test5",
+      "completed": true,
+      "archived": false,
+      "id": "huEgbXuaiOM"
+    },
+    {
+      "title": "test6",
+      "completed": true,
+      "archived": false,
+      "id": "O4BVAKLJnAk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
